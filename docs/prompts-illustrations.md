@@ -20,7 +20,7 @@ Dès qu'un fichier est présent, il remplace le dessin SVG correspondant sur tou
 Pour garder une série cohérente : générer les 10 dans la même conversation et demander
 « same style, same character » à partir de la deuxième.
 
-## Les 10 illustrations
+## Les illustrations
 
 | Fichier | Page | Prompt (après le style commun) |
 |---|---|---|
@@ -33,6 +33,7 @@ Pour garder une série cohérente : générer les 10 dans la même conversation 
 | `confiance-en-soi` | Confiance et estime de soi | She stands facing a large round golden mirror; her reflection stands tall and confident with both arms raised. |
 | `sommeil` | Sommeil | She sleeps peacefully on a soft white cloud under a crescent moon and a few stars, in pale night colors. |
 | `arret-tabac-alimentation` | Habitudes à changer | She steps out of a circle drawn on the floor, whose inside is worn by repeated footprints, and walks calmly toward the light. |
+| `poids-relation-nourriture` | Poids et relation à la nourriture | She stands upright, light and relieved, arms gently opening, next to a large heavy pastel salmon backpack she has just set down on the floor; a few small cream feathers float up around her. |
 | `ecrits` | Mes écrits | A tiny version of her sits on the page of a giant open notebook, holding an oversized pencil, writing. |
 
 ## Après génération
@@ -45,6 +46,8 @@ Pour garder une série cohérente : générer les 10 dans la même conversation 
 ## Continuer la série
 
 **Toutes faites (23/10/2026)** : `hypnose`, `nemo`, `gestion-des-emotions` avec ChatGPT ; les 7 autres avec le générateur d'images de Figma (modèle gpt-image), fichier Figma « Pauline Martino - illustrations » (équipe personnelle de Gaëtan). La section ci-dessous reste utile pour en ajouter ou en refaire.
+
+`poids-relation-nourriture` (13/12/2026) : générée du premier coup avec le générateur d'images de Figma (gpt-image-2.5-flare), fichier Figma « Pauline Martino - illustration poids » (équipe personnelle de Gaëtan), avec le style commun ci-dessus, la ligne du tableau, et la tenue précisée (« loose cream sweater and light blue jeans with white sneakers ») pour coller aux autres images.
 
 Pour garder exactement le même style dans un autre outil (Gemini, Microsoft Copilot / Designer,
 ou ChatGPT quand la limite est levée), **joindre les 3 images déjà faites** (`src/assets/illustrations/`)

@@ -7,7 +7,7 @@ import { Image } from 'astro:assets';
 import Shapes from './illustration/Shapes.astro';
 import { figure, standing, type Pose } from './illustration/figure';
 
-const names = ['hypnose', 'nemo', 'stress-anxiete', 'gestion-des-emotions', 'souvenirs-douloureux-deuil-separation', 'phobies-peurs-blocages', 'confiance-en-soi', 'sommeil', 'arret-tabac-alimentation', 'ecrits'] as const;
+const names = ['hypnose', 'nemo', 'stress-anxiete', 'gestion-des-emotions', 'souvenirs-douloureux-deuil-separation', 'phobies-peurs-blocages', 'confiance-en-soi', 'sommeil', 'arret-tabac-alimentation', 'poids-relation-nourriture', 'ecrits'] as const;
 export type IllustrationName = (typeof names)[number];
 
 interface Props {
@@ -30,6 +30,7 @@ const descriptions: Record<IllustrationName, string> = {
   'confiance-en-soi': 'Illustration : une jeune femme face à un grand miroir où son reflet lève les bras avec assurance',
   sommeil: 'Illustration : une jeune femme endormie paisiblement sur un nuage, sous un croissant de lune',
   'arret-tabac-alimentation': 'Illustration : une jeune femme sort d’un cercle tracé au sol et avance vers la lumière',
+  'poids-relation-nourriture': 'Illustration : une jeune femme a posé au sol un gros sac à dos et se tient droite, plus légère, entourée de quelques plumes',
   ecrits: 'Illustration : une toute petite femme assise sur la page d’un carnet géant écrit avec un crayon immense',
 };
 const alt = title ?? (describe ? descriptions[name] : '');
@@ -109,6 +110,11 @@ const poses: Partial<Record<IllustrationName, Pose[]>> = {
     hipL: [225, 161], hipR: [239, 161], knL: [226, 189], anL: [213, 211], knR: [243, 188], anR: [252, 212],
     colors: habits(c.sauge),
   }],
+  // debout, de face, les bras qui s'ouvrent : elle vient de poser son sac
+  'poids-relation-nourriture': [(() => {
+    const b = standing(126, 62, 0.98, 'front');
+    return { ...b, elL: [102, 104], elR: [150, 104], wrL: [88, 86], wrR: [164, 86], colors: habits(c.saumon, c.bleu) };
+  })()],
   // toute petite, assise sur la page, de profil
   ecrits: [{
     view: 'side', dir: -1, s: 0.42,
@@ -304,6 +310,31 @@ const figures = (poses[name] ?? []).map(figure);
           <ellipse cx="104" cy="176" rx="3.2" ry="6" transform="rotate(-265 104 176)" />
         </g>
         <ellipse cx="234" cy="218" rx="26" ry="5" fill={c.encre} opacity="0.1" />
+        {figures.map((f) => <Shapes els={f} />)}
+      </>
+    )}
+
+    {name === 'poids-relation-nourriture' && (
+      <>
+        <!-- le gros sac est posé au sol, elle se redresse, des plumes s'envolent : alléger ce que l'on porte -->
+        <rect width="320" height="176" fill={c.murPeche} />
+        <rect y="176" width="320" height="64" fill={c.sol} />
+        <ellipse cx="126" cy="210" rx="26" ry="5" fill={c.encre} opacity="0.1" />
+        <ellipse cx="222" cy="212" rx="40" ry="6" fill={c.encre} opacity="0.12" />
+        <!-- sac à dos posé -->
+        <path d="M188 210C184 176 190 140 222 136C254 140 260 176 256 210Z" fill={c.saumon} />
+        <path d="M206 140C206 124 238 124 238 140" stroke="#c98a7d" stroke-width="5" fill="none" stroke-linecap="round" />
+        <rect x="200" y="168" width="44" height="30" rx="8" fill="#e19b8d" />
+        <path d="M200 176H244" stroke="#c98a7d" stroke-width="2.5" />
+        <circle cx="222" cy="186" r="2.5" fill={c.miel} />
+        <!-- plumes qui s'envolent -->
+        <g fill={c.creme} stroke={c.miel} stroke-width="1.4">
+          <path d="M70 54C80 44 94 44 98 50C92 58 78 60 70 54Z" transform="rotate(-18 84 52)" />
+          <path d="M176 40C184 32 196 32 199 37C194 44 183 45 176 40Z" transform="rotate(20 188 38)" />
+          <path d="M60 116C67 109 77 109 80 113C75 119 66 120 60 116Z" transform="rotate(-30 70 114)" />
+          <path d="M268 74C276 66 288 66 291 71C286 78 275 79 268 74Z" transform="rotate(12 280 72)" />
+        </g>
+        <path d="M84 52L76 58M188 38L196 44M70 114L64 119M280 72L288 78" stroke={c.miel} stroke-width="1.2" stroke-linecap="round" />
         {figures.map((f) => <Shapes els={f} />)}
       </>
     )}

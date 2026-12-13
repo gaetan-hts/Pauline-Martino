@@ -82,7 +82,10 @@ export async function llmsFullTxt() {
         d.extra ? `**${d.extra.title}**\n\n${d.extra.text}` : '',
         `**Vous vous reconnaissez ?**\n\n${d.signs.map((s) => `- ${s}`).join('\n')}`,
         (p.body ?? '').trim(),
-        `**En pratique** : ${d.practice}`,
+        d.practiceList
+          ? `**En pratique**\n\n${d.practiceList.map((s) => `- ${s}`).join('\n')}\n\n${d.practice}`
+          : `**En pratique** : ${d.practice}`,
+        d.faq ? `**Questions fréquentes**\n\n${d.faq.map((f) => `- ${f.q} ${f.a}`).join('\n')}` : '',
       ]
         .filter(Boolean)
         .join('\n\n');

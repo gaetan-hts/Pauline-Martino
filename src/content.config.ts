@@ -10,11 +10,21 @@ const fields = ({ image }: SchemaContext) => ({
   summary: z.string(), // une ligne pour la home
   seoTitle: z.string().max(65), // <title> : ~60 caractères max, sinon Google coupe
   description: z.string().max(160), // meta description
+  kicker: z.string().optional(), // sur-titre au-dessus du H1 (par défaut : « <menuLabel> à La Farlède et en visio »)
   title: z.string(), // H1 visible
   intro: z.string(),
-  extra: z.object({ title: z.string(), text: z.string() }).optional(),
+  extra: z
+    .object({
+      title: z.string(),
+      text: z.string(), // une ligne vide sépare les paragraphes
+      link: z.object({ label: z.string(), href: z.string() }).optional(), // lien vers une page liée
+    })
+    .optional(),
   signs: z.array(z.string()), // « Vous vous reconnaissez ? »
   practice: z.string(), // « En pratique »
+  practiceList: z.array(z.string()).optional(), // infos pratiques en liste (remplace la ligne « Séance d'une heure… »)
+  faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(), // questions propres à la page (+ JSON-LD FAQPage)
+  final: z.object({ title: z.string(), text: z.string() }).optional(), // dernier appel à l'action
   image: image(),
   imageAlt: z.string(),
 });

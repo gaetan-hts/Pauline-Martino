@@ -43,7 +43,7 @@ src/
   data/llms.ts            ← contenu de /llms.txt et /llms-full.txt, généré depuis site.ts, faq.ts
                             et la collection (pages/llms.txt.ts, pages/llms-full.txt.ts)
   content.config.ts       ← schéma Zod de la collection « accompagnements »
-  content/accompagnements/*.md     ← les 7 pages thématiques FR (nom de fichier = URL)
+  content/accompagnements/*.md     ← les 8 pages thématiques FR (nom de fichier = URL)
   content/accompagnements-en/*.md  ← leur traduction EN (champ `fr` = slug français, pour hreflang)
   data/services.ts        ← getServices(lang) : pages thématiques triées + URL + URL de la traduction
   i18n/config.ts          ← langues, chemins (homePath, legalPath, servicePath, anchor)
@@ -84,7 +84,7 @@ scripts/screenshots.mjs
 
 1. **Les textes viennent de Pauline** (`docs/brief-*.md`). On garde sa voix et ses formulations, en se limitant à corriger l'orthographe et la ponctuation, et à couper les paragraphes trop longs. Pas de réécriture marketing.
 2. **Ne jamais inventer d'avis, de témoignages, de chiffres ou de résultats.** La section `#avis` affiche une carte par plateforme (note + **palier** d'avis « 100+ », « 50+ », jamais un chiffre exact qui serait vite faux) et les 7 avis choisis par Pauline (6 Google, 1 Medoucine) copiés mot pour mot, fautes comprises (`avis.ts`). Un avis Google s'affiche « avis Google », seul Medoucine est « avis vérifié ». Pas d'API : relever note et palier de temps en temps dans `avis.ts`.
-3. **Pas d'allégations thérapeutiques.** La liste « Accroches par problématique » / « Mots clés » en fin de `brief-presentation-pauline.md` (cancer, épilepsie, endométriose, allergies, AVC, troubles sexuels, etc.) **ne doit pas être utilisée** dans le site. Raisons : risque DGCCRF / exercice illégal de la médecine, pénalité Google sur les sujets santé (YMYL), et une liste de mots-clés n'a aucun effet SEO. Gaëtan a validé ce point. Le SEO passe par les 7 pages thématiques.
+3. **Pas d'allégations thérapeutiques.** La liste « Accroches par problématique » / « Mots clés » en fin de `brief-presentation-pauline.md` (cancer, épilepsie, endométriose, allergies, AVC, troubles sexuels, etc.) **ne doit pas être utilisée** dans le site. Raisons : risque DGCCRF / exercice illégal de la médecine, pénalité Google sur les sujets santé (YMYL), et une liste de mots-clés n'a aucun effet SEO. Gaëtan a validé ce point. Le SEO passe par les 8 pages thématiques.
 4. La mention « ne remplace pas un suivi médical ou psychologique » a été retirée partout à la demande de Gaëtan (oct. 2026). Ne pas la remettre sans qu'il le demande ; les règles 2 et 3 (rien d'inventé, aucune allégation thérapeutique) restent d'autant plus importantes.
 5. Les citations de Pauline (`quotes` dans `site.ts`) sont réparties sur le site en bandeaux (`<Quote>`, ton `olive` ou `lin`). Elle tient à les voir « sur l'ensemble du site ».
 6. Une photo est écartée : `panneau-en-seance.jpg`, à cause de la carte « suis tes rêves putain » posée dessus. À ne pas utiliser, sauf si on la recadre sur le seul panneau.
@@ -125,7 +125,7 @@ Palette **sobre en camaïeu de roses** (oct. 2026 ; le doré puis le bleu ont é
 - **À éviter :** labels en MAJUSCULES espacées, mot isolé en couleur ou en italique dans un titre, numérotation 01/02/03 décorative, animations d'entrée sur chaque section, cartes identiques avec ombre grise.
 - **Logo :** `Logo.astro` (cerveau dont l'intérieur est un arbre en feuilles, vectorisé depuis le fichier de Pauline, en `currentColor`) + `public/favicon.svg` (même tracé en pivoine).
 - **Footer :** fond neutre grège (`greige`), texte encre, bouton RDV vieux rose. Pas de liste de communes dans le texte (elles restent dans le JSON-LD `areaServed`).
-- **Header :** 4 entrées seulement (« Accompagnements » avec menu déroulant CSS des 7 pages au survol / focus, Qui suis-je, Mes écrits, Infos pratiques). « Hypnose et NEMO » et la FAQ sont dans le menu mobile et le footer. Téléphone en icône, bouton « Rendez-vous ». Réseaux sociaux en icônes dans le footer (`SocialIcons.astro`).
+- **Header :** 4 entrées seulement (« Accompagnements » avec menu déroulant CSS des 8 pages au survol / focus, Qui suis-je, Mes écrits, Infos pratiques). « Hypnose et NEMO » et la FAQ sont dans le menu mobile et le footer. Téléphone en icône, bouton « Rendez-vous ». Réseaux sociaux en icônes dans le footer (`SocialIcons.astro`).
 - **Responsive :** la nav desktop apparaît à partir de `xl` (1280 px). En dessous, bouton menu (pages thématiques + sections + FAQ + langue) + icône téléphone. Le header utilise `max-w-7xl`, le contenu `max-w-6xl` (`.wrap`).
 - **Accessibilité :** focus visible (outline argile), lien d'évitement « Aller au contenu », `prefers-reduced-motion` respecté.
 
