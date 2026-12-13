@@ -2,7 +2,7 @@
 fr: poids-relation-nourriture
 order: 8
 menuLabel: Weight and your relationship with food
-summary: Repeated diets, eating without hunger, your relationship with your body and food
+summary: Repeated diets, eating without hunger, body image
 seoTitle: 'Weight and relationship with food: hypnosis in La Farlède'
 description: 'Hypnosis and NEMO to find a calmer relationship with food and weight. One-hour session in La Farlède, near Toulon, or online. €80.'
 kicker: Weight and your relationship with food, in La Farlède and online

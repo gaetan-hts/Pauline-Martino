@@ -46,13 +46,14 @@ const phoneIcon = 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A
             <svg viewBox="0 0 24 24" class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <!-- Menu déroulant au survol ou au clavier (focus-within), sans JavaScript -->
-          <div class="invisible absolute top-full left-1/2 w-80 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-            <ul class="rounded-2xl border border-encre/10 bg-creme p-2 shadow-[0_12px_32px_-12px_rgb(46_34_25/0.25)]">
+          <!-- Compact pour tenir 8 pages ; défile si la fenêtre est trop basse -->
+          <div class="invisible absolute top-full left-1/2 w-[26rem] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <ul class="max-h-[calc(100vh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border border-encre/10 bg-creme p-1.5 shadow-[0_12px_32px_-12px_rgb(46_34_25/0.25)]">
               {services.map((s) => (
                 <li>
-                  <a href={s.url} class="block rounded-xl px-4 py-2.5 whitespace-normal hover:bg-sable">
+                  <a href={s.url} class="block rounded-xl px-3.5 py-1.5 leading-snug whitespace-normal hover:bg-sable">
                     <span class="block font-semibold text-encre">{s.entry.data.menuLabel}</span>
-                    <span class="block text-sm text-encre/65">{s.entry.data.summary}</span>
+                    <span class="block text-[0.8rem] text-encre/65">{s.entry.data.summary}</span>
                   </a>
                 </li>
               ))}

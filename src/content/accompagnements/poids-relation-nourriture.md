@@ -1,7 +1,7 @@
 ---
 order: 8
 menuLabel: Poids et relation à la nourriture
-summary: Régimes à répétition, manger sans faim, relation au corps et à la nourriture
+summary: Régimes à répétition, manger sans faim, rapport au corps
 seoTitle: 'Poids et relation à la nourriture : hypnose à La Farlède'
 description: 'Hypnose et NEMO pour retrouver une relation apaisée à la nourriture et au poids. Séance d''1 h à La Farlède, près de Toulon, ou en visio. 80 €.'
 kicker: Poids et relation à la nourriture, à La Farlède et en visio
